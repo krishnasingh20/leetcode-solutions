@@ -1,32 +1,34 @@
 class Solution {
     static final int MOD = 1000000007;
+    int[] arr;
+    int[] dp;
     public int countValidStrings(int n, int k) {
-        int[] arr = new int[n];
-        int[] dp = new int[n];
+        arr = new int[k];
+        dp = new int[n];
+        Arrays.fill(arr, -1);
         Arrays.fill(dp, -1);
-        return count(n, arr, k, 0, dp);
+
+        return count(n, k, 0);
     }
-    public int count(int n, int[] arr, int k, int i, int[] dp) {
+
+    private int count(int n, int k, int i) {
         if(i == n) {
             return 1;
         }
-
         if(dp[i] != -1) {
             return dp[i];
         }
 
         int ans = 0;
+        int idx = i%k;
+        int curr = arr[idx];
         for(int j = 0; j < 26; j++) {
-            arr[i] = j;
-            if(i-k < 0) {
-                ans = (ans + count(n, arr, k, i+1, dp)) % MOD;
-            }
-            else {
-                if(arr[i] != arr[i-k]) {
-                    ans = (ans + count(n, arr, k, i+1, dp)) % MOD;
-                }
+            if(curr != j) {
+                arr[idx] = j;
+                ans = (ans + count(n, k, i+1)) % MOD;
             }
         }
+        arr[idx] = curr;
         return dp[i] = ans;
     }
 }
