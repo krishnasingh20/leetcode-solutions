@@ -9,19 +9,30 @@
  */
 
 class Solution {
+    TreeNode ans = null;
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        return LCS(root, p, q);
+        lca(root, p, q);
+        return ans;
     }
-    public TreeNode LCS(TreeNode root, TreeNode p, TreeNode q) {
+    public int lca(TreeNode root, TreeNode p, TreeNode q) {
         if(root == null) {
-            return root;
+            return 0;
         }
-        if(root.val > p.val && root.val > q.val) {
-            return LCS(root.left, p, q);
+        int count = 0;
+        if(root == p) {
+            count++;
         }
-        if(root.val < p.val && root.val < q.val) {
-            return LCS(root.right, p, q);
+        if(root == q) {
+            count++;
         }
-        return root;
+        count += lca(root.left, p, q);
+        count += lca(root.right, p, q);
+        if(count == 2) {
+            if(ans == null) {
+                ans = root;
+            }
+        }
+
+        return count;
     }
 }
