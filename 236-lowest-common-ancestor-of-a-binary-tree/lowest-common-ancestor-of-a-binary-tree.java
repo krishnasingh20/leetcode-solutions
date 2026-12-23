@@ -8,24 +8,30 @@
  * }
  */
 class Solution {
+    TreeNode ans = null;
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        return LCS(root, p, q);
+        lca(root,  p, q);
+        return ans;
     }
-    private TreeNode LCS(TreeNode root, TreeNode p, TreeNode q) {
+    private int lca(TreeNode root, TreeNode p, TreeNode q) {
         if(root == null) {
-            return root;
+            return 0;
         }
-        if(root == p || root == q) {
-            return root;
+        int count = 0;
+        if(root == p) {
+            count++;
         }
-        TreeNode left = LCS(root.left, p, q);
-        TreeNode right = LCS(root.right, p, q);
-        if(left != null && right != null) {
-            return root;
+        if(root == q) {
+            count++;
         }
-        if(left == null) {
-            return right;
+        count += lca(root.left, p, q);
+        count += lca(root.right, p, q);
+
+        if(count == 2) {
+            if(ans == null) {
+                ans = root;
+            }
         }
-        return left;
+        return count;
     }
 }
