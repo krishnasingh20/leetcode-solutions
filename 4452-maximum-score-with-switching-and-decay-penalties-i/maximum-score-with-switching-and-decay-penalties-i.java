@@ -3,13 +3,19 @@ class Solution {
     int[][] trans;
     int[] decay;
     int n;
-    Long[][][] dp;
+    long[][][] dp;
     public long maxScore(int[][] events, int[][] transitionCost, int[] decay) {
         this.n = events.length;
         this.events = events;
         this.trans = transitionCost;
         this.decay = decay;
-        dp = new Long[3][n][n];
+        dp = new long[3][n][n];
+
+        for(long[][] d: dp) {
+            for(long[] d1: d) {
+                Arrays.fill(d1, -1);
+            }
+        }
 
         return score(0, 0, 0);
     }
@@ -18,7 +24,7 @@ class Solution {
             return 0;
         }
 
-        if(dp[prev][i][k] != null) {
+        if(dp[prev][i][k] != -1) {
             return dp[prev][i][k];
         }
 
