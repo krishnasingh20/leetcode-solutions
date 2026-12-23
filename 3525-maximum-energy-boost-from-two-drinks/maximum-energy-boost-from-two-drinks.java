@@ -1,7 +1,10 @@
 class Solution {
-    Long[][] dp;
+    long[][] dp;
     public long maxEnergyBoost(int[] A, int[] B) {
-        dp = new Long[3][A.length];
+        dp = new long[3][A.length];
+        for(long[] d: dp) {
+            Arrays.fill(d, -1);
+        }
         return energy(A, B, 0, 0);
     }
     public long energy(int[] A, int[] B, int i, int turn) {
@@ -9,7 +12,7 @@ class Solution {
             return 0;
         }
 
-        if(dp[turn][i] != null) {
+        if(dp[turn][i] != -1) {
             return dp[turn][i];
         }
 
