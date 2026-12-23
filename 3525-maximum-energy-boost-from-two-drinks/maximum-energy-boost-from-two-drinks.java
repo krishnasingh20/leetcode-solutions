@@ -1,39 +1,30 @@
 class Solution {
-    long[][] dp;
     public long maxEnergyBoost(int[] A, int[] B) {
-        dp = new long[3][A.length];
-        for(long[] d: dp) {
-            Arrays.fill(d, -1);
-        }
-        return energy(A, B, 0, 0);
+        return bottomUp(A, B);
     }
-    public long energy(int[] A, int[] B, int i, int turn) {
-        if(i >= A.length) {
-            return 0;
+    public long bottomUp(int[] A, int[] B) {
+        int n = A.length;
+        long[][] dp1 = new long[3][n+1];
+
+        for(int i = n - 1; i > 0; i--) {
+            for(int turn = 1; turn < 3; turn++) {
+                long ans = 0;
+                
+                if(turn == 1) {
+                    long a = A[i] + dp1[1][i+1];
+                    long change = dp1[2][i+1];
+                    ans = Math.max(a, change);
+                }
+                else {
+                    long b = B[i] + dp1[2][i+1];
+                    long change = dp1[1][i+1];
+                    ans = Math.max(b, change);
+                }
+
+                dp1[turn][i] = ans;
+            }
         }
 
-        if(dp[turn][i] != -1) {
-            return dp[turn][i];
-        }
-
-        long ans = 0;
-
-        if(turn == 0) {
-            long a = A[i] + energy(A, B, i+1, 1);
-            long b = B[i] + energy(A, B, i+1, 2);
-            ans = Math.max(a, b);
-        }
-        else if(turn == 1) {
-            long a = A[i] + energy(A, B, i+1, 1);
-            long change = energy(A, B, i+1, 2);
-            ans = Math.max(a, change);
-        }
-        else {
-            long b = B[i] + energy(A, B, i+1, 2);
-            long change = energy(A, B, i+1, 1);
-            ans = Math.max(b, change);
-        }
-
-        return dp[turn][i] = ans;
+        return Math.max(A[0]+dp1[1][1], B[0]+dp1[2][1]);
     }
 }
